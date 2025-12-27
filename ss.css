@@ -1,0 +1,84 @@
+/* Cryptage Affine Stylesheet */
+
+/* En général */
+* { 
+	font-family:cursive;
+	}
+	
+/* Text */
+
+.txt {
+	color:black;
+	font-size:14px;
+	text-align:center;
+	}
+
+/* Titres 1 */
+
+.title { 
+	font-size:24px;
+	color:red;
+	text-decoration:underline;
+	font-weight:bold;
+	text-align:center;
+	}
+/* Titres 2 */
+
+.title2 {
+	font-size:18px;
+	color:orange;
+	text-decoration:underline;
+	font-weight:bold;
+	text-align:left;
+	}
+
+/*Mots importants */
+
+.imp_word {
+	color:red;
+	font-size:16px;
+	text-decoration:underline;
+	font-weight:bold;
+	}
+	
+/* Exemple*/
+
+.exp {
+	color:green;
+	font-size:14px;
+	font-style:italic;
+	text-align:center;
+	}
+
+/* Liens */
+
+a:link {
+	color:blue;
+	text-decoration:underline;
+	}
+	
+a:hover {
+	color:red;
+	text-decoration:underline;
+	}
+
+/* Boîtes */
+
+.box {
+	padding:20px;
+	border:5px linear-gradient(to right, red, orange);
+	margin: 10px;
+	background-color:white;
+	}
+
+/* Dégradé fond */
+
+.degr { 
+	background: linear-gradient(to right, red, orange);
+	}
+
+/* Centrage d'un élément */
+	
+.cnt {
+	place-self: center
+}

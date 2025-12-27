@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang='fr'>
+	<head>
+		<title> Cryptage Affine </title>
+		<meta charset="utf-8" >
+		<meta name="viewport" content="width=device-width, initial-scale = 1" >
+		<link rel='stylesheet' href='ss.css'>
+		<script src="script.js"></script>
+		
+	</head>
+	<body class="degr">
+		<div class='box'>
+			<p class="title">Cryptage Affine<p><br>
+			<p class="title2">Introduction</p><br>
+			<p class="txt"> Le chiffrage affine est une méthode de <a href="https://fr.wikipedia.org/wiki/Cryptographie" target=_blank>cryptographie</a> basée sur un chiffrement par substitution mono-alphabétique, c'est-à-dire que la lettre d'origine n'est remplacée que par une <a class='imp_word'>unique autre lettre.</a></p>
+		</div>
+		<div class='box'>
+			<p class="title2"> I. Fonctions Affines </p>
+			<p class='txt'>Une fonction affine est une fonction tel que f(x)= ax + b.</p>
+			<figure>
+				<img src='fx.png' width=600	height=350>
+				<figcaption> Exemple : f(x)=2x+5</figcaption>
+			<figure>
+		</div>
+		<div class='box'>
+			<p class="title2"> II. Cryptage </p>
+			<p class='txt'> Pour crypter avec le cryptage affine, il faut associer une lettre à une valeur :<br>
+				a : 0 <br>
+				b : 1 <br>
+				c : 2 <br>
+				... <br>
+				Ensuite, on prends deux chiffres : a et b. <br>
+				On assigne à x la valeur assignée à la lettre à crypter. <br>
+				Et on fait le reste de ax+b par la <a href='https://fr.wikipedia.org/wiki/Division_euclidienne' target=_blank>division euclidienne</a> de diviseur 26.<br>
+				Et on termine par réassigner le reste obtenu à une lettre.<br></p>
+				<p class='exp' > Exemple :</p>
+				<table border='1' class='cnt'>
+					<tfoot class='txt'>
+						<tr>
+							<td colspan=4>a = 5; b = 4</td>
+						</tr>
+						<tr>
+							<td> Lettre </td>
+							<td> Valeur </td>
+							<td> Calcul </td>
+							<td> Cryptage </td>
+						</tr>
+						<tr>
+							<td> A </td>
+							<td> 0 </td>
+							<td> 5*0+4 % 26 = 4 </td>
+							<td> E </td>
+						</tr>
+						<tr>
+							<td> B </td>
+							<td> 1 </td>
+							<td> 5*1+4 % 26 = 9 </td>
+							<td> J </td>
+						</tr>
+						<tr>
+							<td> C </td>
+							<td> 2 </td>
+							<td> 5*2+4 % 26 = 14 </td>
+							<td> O </td>
+						</tr>
+						<tr>
+							<td> D </td>
+							<td> 3 </td>
+							<td> 5*3+4 % 26 = 19 </td>
+							<td> T </td>
+						</tr>
+						<tr>
+							<td> E </td>
+							<td> 4 </td>
+							<td> 5*4+4 % 26 = 24 </td>
+							<td> Y </td>
+						</tr>
+						<tr>
+							<td> F </td>
+							<td> 5 </td>
+							<td> 5*5+4 % 26 = 3 </td>
+							<td> D </td>
+						</tr>
+						<tr>
+							<td> G </td>
+							<td> 6 </td>
+							<td> 5*6+4 % 26 = 8 </td>
+							<td> I </td>
+						</tr>
+						<tr>
+							<td> H </td>
+							<td> 7 </td>
+							<td> 5*7+4 % 26 = 13 </td>
+							<td> N </td>
+						</tr>
+						<tr>
+							<td> I </td>
+							<td> 8 </td>
+							<td> 5*8+4 % 26 = 18 </td>
+							<td> S </td>
+						</tr>
+						<tr>
+							<td> J </td>
+							<td> 9 </td>
+							<td> 5*9+4 % 26 = 23 </td>
+							<td> X </td>
+						</tr>
+						<tr>
+							<td> K </td>
+							<td> 10 </td>
+							<td> 5*10+4 % 26 = 2 </td>
+							<td> C </td>
+						</tr>
+						<tr>
+							<td> L </td>
+							<td> 11 </td>
+							<td> 5*11+4 % 26 = 7 </td>
+							<td> H </td>
+						</tr>
+						<tr>
+							<td> M </td>
+							<td> 12 </td>
+							<td> 5*12+4 % 26 = 12 </td>
+							<td> M </td>
+						</tr>
+						<tr>
+							<td> N </td>
+							<td> 13 </td>
+							<td> 5*13+4 % 26 = 17 </td>
+							<td> R </td>
+						</tr>
+						<tr>
+							<td> O </td>
+							<td> 14 </td>
+							<td> 5*14+4 % 26 = 22 </td>
+							<td> W </td>
+						</tr>
+						<tr>
+							<td> P </td>
+							<td> 15 </td>
+							<td> 5*15+4 % 26 = 1 </td>
+							<td> B </td>
+						</tr>
+						<tr>
+							<td> Q </td>
+							<td> 16 </td>
+							<td> 5*16+4 % 26 = 6 </td>
+							<td> G </td>
+						</tr>
+						<tr>
+							<td> R </td>
+							<td> 17 </td>
+							<td> 5*17+4 % 26 = 11 </td>
+							<td> L </td>
+						</tr>
+						<tr>
+							<td> S </td>
+							<td> 18 </td>
+							<td> 5*18+4 % 26 = 16 </td>
+							<td> Q </td>
+						</tr>
+						<tr>
+							<td> T </td>
+							<td> 19 </td>
+							<td> 5*19+4 % 26 = 21 </td>
+							<td> V </td>
+						</tr>
+						<tr>
+							<td> U </td>
+							<td> 20 </td>
+							<td> 5*20+4 % 26 = 25 </td>
+							<td> A </td>
+						</tr>
+						<tr>
+							<td> V </td>
+							<td> 21 </td>
+							<td> 5*21+4 % 26 = 0 </td>
+							<td> F </td>
+						</tr>
+						<tr>
+							<td> W </td>
+							<td> 22 </td>
+							<td> 5*22+4 % 26 = 5 </td>
+							<td> K </td>
+						</tr>
+						<tr>
+							<td> X </td>
+							<td> 23 </td>
+							<td> 5*23+4 % 26 = 10 </td>
+							<td> P </td>
+						</tr>
+						<tr>
+							<td> Y </td>
+							<td> 24 </td>
+							<td> 5*24+4 % 26 = 15 </td>
+							<td> U </td>
+						</tr>
+						<tr>
+							<td> Z </td>
+							<td> 25 </td>
+							<td> 5*25+4 % 26 = 20 </td>
+							<td> Z </td>
+						</tr>
+					</tfoot>
+				</table>
+				<p class='txt'><a class='imp_word'>Attention !</a> On ne peut <a class='imp_word'>pas</a> avoir <em><b>a</b></em> <a href='https://fr.wikipedia.org/wiki/Nombres_premiers_entre_eux' target=_blank>non premier</a> avec 26, ou <em><b>a</b></em> = 1 ou <em><b>a</b></em> = 0 !</p>
+		</div>
+		<div class='box'>
+			<p class="title2"> III. Inverse Modulaire </p>
+			<p class='txt'>L'inverse modulaire de a modulo b est l'entier n tel que a*n % b = 1</p>
+			<p class='exp'>Exemple : <br>
+				5 * 21 % 26 = 1 <br>
+				Donc 21 est l'inverse modulaire de 5 modulo 26</p>
+		</div>
+		<div class='box'>
+			<p class="title2"> IV. Décryptage </p>
+			<p class='txt'> Pour décrypter notre lettre, nous devons faire le chemin inverse, ce qui est possible grâce à l'inverse modulaire.<br>
+				Prenons a', inverse modulaire de a modulo 26, avec a premier avec 26; i', la valeur associée à la lettre à décrypter; et i, la valeur associée à la lettre de départ : <br>
+				i' = ( ai + b ) % 26 <br>
+				i = a'( i'- b )</p>
+		</div>
+		<div class='box'>
+			<p class "title2" >Crypteur / Décrypteur</p>
+			<p>Utilise les caractères <a href='https://fr.wikipedia.org/wiki/American_Standard_Code_for_Information_Interchange' target=_blank>ASCII</a> de <a href='https://www.ascii-code.com/fr' target=_blank>32 à 126</a>, donc <em><b>a</b></em> ne peut pas être un multiple de 2 ou de 47.</p>
+			<p class='txt'> Entrez le texte à crypter ici </p>
+			<input  id='1'/>
+			<input  id='1_1' placeholder='a'/>
+			<input  id='1_2' placeholder='b'/>
+			<button onclick="inp1()">Entrer</button>
+			<div id='out1'></div>
+			<p class='txt'> Entrez le texte à décrypter ici </p>
+			<input type='text' id='2'/>
+			<input type='text' id='2_1' placeholder='a'/>
+			<input type='text' id='2_2' placeholder='b'/>
+			<button type="button" onclick="inp2()">Entrer</button>
+			<div id='out2'></div>
+		</div>
+	</body>
+</html>
